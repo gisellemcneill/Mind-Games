@@ -5383,7 +5383,7 @@ GameObject:
   - component: {fileID: 525998893}
   - component: {fileID: 525998892}
   m_Layer: 5
-  m_Name: ResetButton (1)
+  m_Name: RestartButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5453,7 +5453,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1025631691}
         m_TargetAssemblyTypeName: SaveManager, Assembly-CSharp
         m_MethodName: RestartGame
         m_Mode: 1
@@ -5465,7 +5465,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2026280292}
         m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
         m_MethodName: PlayUIClick
         m_Mode: 1
@@ -19782,7 +19782,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1025631691}
         m_TargetAssemblyTypeName: SaveManager, Assembly-CSharp
         m_MethodName: ResetGame
         m_Mode: 1

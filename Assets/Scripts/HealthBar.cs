@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
-    public float maxHealth; //total health
-    public float currentHealth; //current health 
+    private float maxHealth; //total health
+    private float currentHealth; //current health 
     public float height; //of the UI image
     public float width; // of the UI image
 

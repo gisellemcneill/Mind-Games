@@ -484,7 +484,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HakymaBoss
   stats: {fileID: 11400000, guid: adc89ad880dbe45c6bd8d8d3b173ac48, type: 2}
+  playerFight: {fileID: 1982803715}
   healthBar: {fileID: 1631516667}
+  stateTimer: 0
 --- !u!1001 &1098194610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1363,6 +1365,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 901b9dd6a3c514c9b80dd799a86d8570, type: 2}
   healthBar: {fileID: 1982803716}
   GameOverPanel: {fileID: 496139913}
+  GameWinPanel: {fileID: 2131525868}
 --- !u!114 &1982803716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1378,6 +1381,11 @@ MonoBehaviour:
   height: 64.941
   width: 1745.8
   healthBar: {fileID: 1982803712}
+--- !u!1 &2131525868 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4664422720715124255, guid: 13bc3dcabc36c44cf839268bb6e5be55, type: 3}
+  m_PrefabInstance: {fileID: 1680348271}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

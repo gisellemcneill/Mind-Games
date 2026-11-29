@@ -7,6 +7,7 @@ public class PlayerFight : MonoBehaviour
     public HealthBar healthBar; //reference to healthBar object
 
     public GameObject GameOverPanel;
+    public GameObject GameWinPanel;
 
     private float currentHealth; //player current health 
 
@@ -48,6 +49,12 @@ public class PlayerFight : MonoBehaviour
     {
         GameOverPanel.SetActive(true);
         isFightOver = true;
+    }
+
+    public void Win()
+    {
+        GameWinPanel.SetActive(true);
+        isFightOver = true;      
     }
 
     // Update is called once per frame

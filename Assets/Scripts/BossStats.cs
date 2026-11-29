@@ -10,7 +10,17 @@ public class BossStats : ScriptableObject
     public float enrageSpeed = .7f; // speed up attacks
     public float enrageDamage = 1.5f; //boost damage during enrage
     public float counterAttackBonusDamage = 15f; // bonus damage added to reg damage when counter is hit
-    public float counterBuffer = 10f; //amount of seconds before boss recovers
+    public float counterBuffer = 1.5f; //amount of seconds before boss recovers
+    public AttackStats[] attacks; 
 
-    
+}
+
+[System.Serializable]
+public class AttackStats
+{
+    public string attackName; //name of attack
+    public float telegraphTime; //warning for player in seconds
+    public float inputWindow; //time player has to counter        
+    public float coolDown; //time for attack to reload
+    public float damage; //amout of damage the attack will do
 }

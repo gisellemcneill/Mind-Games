@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum AttackState //What State is the boss currently in
 {
@@ -33,6 +34,7 @@ public class HakymaBoss : MonoBehaviour
     public PlayerFight playerFight; //reference to player
 
     public HealthBar healthBar; //reference to healthBar object
+    public Image hakymaImage; //reference to UI image
     private FightState currentState; //current state of boss health
     private AttackState currentAttackState; //Current state of attack
     private AttackResult currentAttackResult; //Current state of user input
@@ -56,6 +58,13 @@ public class HakymaBoss : MonoBehaviour
 
         //Later it will need to be intro
         currentState = FightState.Phase1; //Set current state
+    }
+
+    //Change Hakyma color and size during fights
+    void SetHakymaImage(Color color, float scale)
+    {
+        hakymaImage.color = color;
+        hakymaImage.transform.localScale = new Vector3(scale, scale, 1);
     }
 
     //Take Damage
@@ -174,6 +183,7 @@ public class HakymaBoss : MonoBehaviour
                     break; */
             }
             
+            SetHakymaImage(Color.yellow, 1f);
             currentAttackState = AttackState.Telegraph; //Update state
             stateTimer = stats.attacks[currentAttack].telegraphTime; //How long the telegraph is displayed
             Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer + " ,current attack: " + stats.attacks[currentAttack].attackName);
@@ -182,6 +192,7 @@ public class HakymaBoss : MonoBehaviour
         }else if(currentAttackState == AttackState.Telegraph && stateTimer <= 0)
         {
 
+            SetHakymaImage(Color.red, 1.5f);
             currentAttackState = AttackState.Attack;
             stateTimer = stats.attacks[currentAttack].inputWindow; //how long the player has to respond
             Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
@@ -312,5 +323,7 @@ public class HakymaBoss : MonoBehaviour
         //Set state for Cooldown and update timer
         currentAttackState = AttackState.Cooldown;
         stateTimer = stats.attacks[currentAttack].coolDown;
+
+        SetHakymaImage(Color.white, 1f);
     }
 }

@@ -978,6 +978,7 @@ MonoBehaviour:
   playerStats: {fileID: 11400000, guid: 901b9dd6a3c514c9b80dd799a86d8570, type: 2}
   playerFight: {fileID: 1982803715}
   healthBar: {fileID: 1631516667}
+  hakymaImage: {fileID: 1933340638}
   telegraphText: {fileID: 703326955}
   attackKeyText: {fileID: 259926525}
   attackResultText: {fileID: 818139401}

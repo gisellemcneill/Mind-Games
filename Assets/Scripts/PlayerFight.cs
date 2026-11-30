@@ -56,13 +56,4 @@ public class PlayerFight : MonoBehaviour
         GameWinPanel.SetActive(true);
         isFightOver = true;      
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            TakeDamage(10);
-        }
-    }
 }

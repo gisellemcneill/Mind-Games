@@ -23,4 +23,5 @@ public class AttackStats
     public float inputWindow; //time player has to counter        
     public float coolDown; //time for attack to reload
     public float damage; //amout of damage the attack will do
+    public float perfectWindow; //if input is entered in this window player gets to apply counterAttackBonusDamage
 }

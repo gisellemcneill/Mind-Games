@@ -1,13 +1,22 @@
+using TMPro;
 using UnityEngine;
 
-public enum AttackState
+public enum AttackState //What State is the boss currently in
 {
     Idle, 
     Telegraph,
     Attack, 
     Cooldown
 }
-public enum FightState
+
+public enum AttackResult //What is the result of the player input
+{
+    InProgress, 
+    Success,
+    Fail,
+    Perfect
+}
+public enum FightState //What state of the fight health wise is the boss at
 {
     Intro, 
     Phase1, 
@@ -19,17 +28,23 @@ public enum FightState
 public class HakymaBoss : MonoBehaviour
 {
     public BossStats stats; //reference to scriptable object
+    public PlayerStats playerStats;
 
     public PlayerFight playerFight; //reference to player
 
     public HealthBar healthBar; //reference to healthBar object
-
-    private FightState currentState; //current state of boss
-
-    private AttackState currentAttackState; 
-    public float stateTimer;
+    private FightState currentState; //current state of boss health
+    private AttackState currentAttackState; //Current state of attack
+    private AttackResult currentAttackResult; //Current state of user input
+    private float stateTimer; //used for attackState
     private int currentAttack; 
     private float currentHealth; //boss current health 
+    public TMP_Text telegraphText; 
+    public TMP_Text attackKeyText;
+    public TMP_Text attackResultText;
+    public GameObject circle; 
+    private KeyCode targetKey;
+    public float timeTaken;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -107,10 +122,6 @@ public class HakymaBoss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.D)) //USED FOR TESTING
-        {
-            TakeDamage(10);
-        }
 
         //Check if player is dead or boss is dead
         if (playerFight.isFightOver || currentState == FightState.Defeated)
@@ -125,7 +136,7 @@ public class HakymaBoss : MonoBehaviour
         if(currentAttackState == AttackState.Idle && stateTimer <= 0)
         {
             //Check what phase the boss is in fighting
-            switch (currentState)
+            /*switch (currentState)
             {
                 case FightState.Phase1:
                     currentAttack = Random.Range(0, 2); //attack 1 & 2
@@ -139,6 +150,28 @@ public class HakymaBoss : MonoBehaviour
                     currentAttack = Random.Range(0, 4); //attack 1, 2, 3 & 4
                     break;
 
+            }*/
+
+            currentAttack = 0;
+
+            //Set up Telegraph to display
+            switch (currentAttack)
+            {
+                case 0: 
+                    SetUpQuickJab();
+                    break;
+                
+                /*case 1:
+                    SetUpCombo();
+                    break;
+                
+                case 2:
+                    SetUpChoke();
+                    break;
+                
+                case 3:
+                    SetUpMamaMad();
+                    break; */
             }
             
             currentAttackState = AttackState.Telegraph; //Update state
@@ -148,19 +181,33 @@ public class HakymaBoss : MonoBehaviour
         //Check if attackState is Telegraph and if timer is at 0
         }else if(currentAttackState == AttackState.Telegraph && stateTimer <= 0)
         {
+
             currentAttackState = AttackState.Attack;
             stateTimer = stats.attacks[currentAttack].inputWindow; //how long the player has to respond
             Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
 
         //Check if attackState is Attack and if timer is at 0
-        }else if(currentAttackState == AttackState.Attack && stateTimer <= 0)
+        }else if(currentAttackState == AttackState.Attack)
         {
 
-            Debug.Log("Hit");
-            playerFight.TakeDamage(stats.attacks[currentAttack].damage);
-            currentAttackState = AttackState.Cooldown;
-            stateTimer = stats.attacks[currentAttack].coolDown;
-            Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
+            switch (currentAttack)
+            {
+                case 0: 
+                    StartQuickJab();
+                    break;
+
+                /*case 1: 
+                    StartCombo();
+                    break;
+                
+                case 2:
+                    StartChoke();
+                    break;
+                
+                case 3:
+                    StartMamaMad();
+                    break; */
+            }
 
         //Check if attackState is Cooldown and if timer is at 0
         }else if(currentAttackState == AttackState.Cooldown && stateTimer <= 0)
@@ -169,5 +216,101 @@ public class HakymaBoss : MonoBehaviour
             stateTimer = .5f; //buffer
             Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
         }
+    }
+
+    public void SetUpQuickJab()
+    {
+        //Pick Input Key 
+        targetKey = (KeyCode)Random.Range((int)KeyCode.A, (int)KeyCode.Z + 1);
+
+        //Display Telegraph Text
+        telegraphText.gameObject.SetActive(true);
+
+    }
+
+    public void StartQuickJab()
+    {
+        //Turn on visual UI text and display required key
+        telegraphText.gameObject.SetActive(false);
+        attackKeyText.gameObject.SetActive(true);
+        attackKeyText.text = targetKey.ToString();
+
+        //Turn visual timer on
+        circle.SetActive(true);
+
+        //Calulate the amount of time remaining for user input
+        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+
+        //scale the UI timer to the time remaining
+        circle.transform.localScale = new Vector3(timeRemaining, timeRemaining, 1);
+
+        //Change AttackResult state to in progress at beginning of attack
+        currentAttackResult = AttackResult.InProgress;
+
+        //Check for player input every frame
+        if (Input.GetKeyDown(targetKey)) //Was it the right input == coutner
+        {
+            currentAttackResult = AttackResult.Success;
+        }
+        else if (Input.anyKeyDown) //Wrong input == fail
+        {
+            currentAttackResult = AttackResult.Fail;
+        }
+        else if (stateTimer <= 0) //Ran out of time == fail
+        {
+            currentAttackResult = AttackResult.Fail;
+        }
+        else //wait for input
+        {
+            currentAttackResult = AttackResult.InProgress;   
+        }
+
+        //If attack result state is not still waiting
+        if(currentAttackResult != AttackResult.InProgress) 
+        {
+            HandleAttackResult();
+        } 
+    
+    }
+
+    public void HandleAttackResult()
+    {
+
+        //Calculate how long it took for user to enter input
+        timeTaken = stats.attacks[currentAttack].inputWindow - stateTimer;
+
+        //See if user input fell within the perfect window frame && that correct key was hit
+        if(timeTaken <= stats.attacks[currentAttack].perfectWindow &&
+            currentAttackResult == AttackResult.Success)
+            {
+                currentAttackResult = AttackResult.Perfect;
+            }
+
+        //If success == Hakyma take damage
+        if (currentAttackResult == AttackResult.Success)
+        {
+            TakeDamage(playerStats.playerDamage);
+
+        //If perfect == Hakyma takes bonus damage
+        }else if (currentAttackResult == AttackResult.Perfect)
+        {
+            TakeDamage(playerStats.playerDamage + stats.counterAttackBonusDamage);
+            attackResultText.gameObject.SetActive(true);
+        }
+
+
+
+        //if failed == player takes damage
+        if(currentAttackResult == AttackResult.Fail)
+        playerFight.TakeDamage(stats.attacks[currentAttack].damage);
+    
+        //Turn off UI elements
+        circle.SetActive(false);
+        attackResultText.gameObject.SetActive(false);
+        attackKeyText.gameObject.SetActive(false);
+
+        //Set state for Cooldown and update timer
+        currentAttackState = AttackState.Cooldown;
+        stateTimer = stats.attacks[currentAttack].coolDown;
     }
 }

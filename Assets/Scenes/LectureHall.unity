@@ -7074,6 +7074,7 @@ MonoBehaviour:
   - {fileID: 2137025497}
   correctCode: 73605
   gameOverPanel: {fileID: 742476078}
+  gameplaySceneName: DiningHall
 --- !u!114 &1505526501
 MonoBehaviour:
   m_ObjectHideFlags: 0

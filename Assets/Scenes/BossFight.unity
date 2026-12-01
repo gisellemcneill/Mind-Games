@@ -358,6 +358,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1878837827}
     m_Modifications:
+    - target: {fileID: 406865089921813861, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: aea6be61140e042e0b77fa0c117ff061, type: 3}
     - target: {fileID: 3073911409025772141, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1298,6 +1302,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: adc89ad880dbe45c6bd8d8d3b173ac48, type: 2}
   playerStats: {fileID: 11400000, guid: 901b9dd6a3c514c9b80dd799a86d8570, type: 2}
   playerFight: {fileID: 1982803715}
+  audioManager: {fileID: 1688379101}
   healthBar: {fileID: 1631516667}
   mashBar: {fileID: 566031114}
   mashGameBar: {fileID: 1078340940}
@@ -2498,11 +2503,26 @@ PrefabInstance:
       propertyPath: enrageScream
       value: 
       objectReference: {fileID: 8300000, guid: 5025c411ca01e41b18c73ca13cb6e929, type: 3}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: knifeCounter
+      value: 
+      objectReference: {fileID: 8300000, guid: 46c2949fe76a44b91abf2e4ef74dbb8f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+--- !u!114 &1688379101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+  m_PrefabInstance: {fileID: 1688379100}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 131da273a17514649a5e251e81855171, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1 &1744508633
 GameObject:
   m_ObjectHideFlags: 0

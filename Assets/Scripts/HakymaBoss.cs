@@ -127,7 +127,6 @@ public class HakymaBoss : MonoBehaviour
         }
 
         float newHealth = currentHealth - amount; 
-        audioManager.PlaySingleKnife();
 
 
         currentHealth = Mathf.Clamp(newHealth, 0, stats.maxHealth);
@@ -167,6 +166,7 @@ public class HakymaBoss : MonoBehaviour
             else
             {
                 ChangeState(FightState.Phase3);
+                return;
             }
         }
 
@@ -241,8 +241,6 @@ public class HakymaBoss : MonoBehaviour
                     break;
 
             }
-        
-            currentAttack = Random.Range(0, 3); 
 
             //Set up Telegraph to display
             switch (currentAttack)
@@ -287,7 +285,7 @@ public class HakymaBoss : MonoBehaviour
             }
 
             currentAttackState = AttackState.Attack;
-            stateTimer = stats.attacks[currentAttack].inputWindow; //how long the player has to respond
+            stateTimer = getInputWindow(); //how long the player has to respond
 
         //Check if attackState is Attack and if timer is at 0
         }else if(currentAttackState == AttackState.Attack)
@@ -694,6 +692,7 @@ public class HakymaBoss : MonoBehaviour
         {
             TakeDamage(playerStats.playerDamage + stats.counterAttackBonusDamage);
             attackResultText.gameObject.SetActive(true);
+            audioManager.PlayKnifeCounter();
         }
 
 
@@ -704,10 +703,12 @@ public class HakymaBoss : MonoBehaviour
             if (isEnraged)
             {
                 playerFight.TakeDamage(stats.attacks[currentAttack].damage * stats.enrageDamage);
+                audioManager.PlayComboKnife();
             }
             else
             {
-               playerFight.TakeDamage(stats.attacks[currentAttack].damage); 
+               playerFight.TakeDamage(stats.attacks[currentAttack].damage);
+                audioManager.PlaySingleKnife();
             }
         }
 

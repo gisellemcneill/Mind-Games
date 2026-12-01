@@ -14,6 +14,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioClip enrageScream;
     [SerializeField] AudioClip singleKnife;
     [SerializeField] AudioClip comboKnife;
+    [SerializeField] AudioClip knifeCounter;
     [SerializeField] AudioClip knifeSheath;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -85,5 +86,10 @@ public class AudioManager : MonoBehaviour
     public void PlayKnifeSheath()
     {
         PlayClip(knifeSheath);
+    }
+
+    public void PlayKnifeCounter()
+    {
+        PlayClip(knifeCounter);
     }
 }

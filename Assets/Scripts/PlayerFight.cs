@@ -5,7 +5,6 @@ public class PlayerFight : MonoBehaviour
     
     public PlayerStats stats;
     public HealthBar healthBar; //reference to healthBar object
-    public AudioManager audioManager; //referece to audioManager
 
     public GameObject GameOverPanel;
     public GameObject GameWinPanel;
@@ -48,7 +47,6 @@ public class PlayerFight : MonoBehaviour
 
     public void Lose()
     {
-        audioManager.PlayBossLose();
         GameOverPanel.SetActive(true);
         isFightOver = true;
     }

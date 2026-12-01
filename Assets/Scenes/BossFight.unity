@@ -2426,6 +2426,83 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6907125186713019411, guid: 13bc3dcabc36c44cf839268bb6e5be55, type: 3}
   m_PrefabInstance: {fileID: 1680348271}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1688379100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2719621134136065850, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 131.70088
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 89.32041
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392279025287685243, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: bossLose
+      value: 
+      objectReference: {fileID: 8300000, guid: aea6be61140e042e0b77fa0c117ff061, type: 3}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: comboKnife
+      value: 
+      objectReference: {fileID: 8300000, guid: f57c86e20a8544b778a1aa1bcf7954dc, type: 3}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: knifeSheath
+      value: 
+      objectReference: {fileID: 8300000, guid: 7894f3fde5d29499e906268f564e911b, type: 3}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: singleKnife
+      value: 
+      objectReference: {fileID: 8300000, guid: c83bbf5abc7e74bba9e0ba333bbe855d, type: 3}
+    - target: {fileID: 8869846811667127320, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: enrageScream
+      value: 
+      objectReference: {fileID: 8300000, guid: 5025c411ca01e41b18c73ca13cb6e929, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
 --- !u!1 &1744508633
 GameObject:
   m_ObjectHideFlags: 0
@@ -3078,3 +3155,4 @@ SceneRoots:
   - {fileID: 1224154385}
   - {fileID: 103515446}
   - {fileID: 2050171450}
+  - {fileID: 1688379100}

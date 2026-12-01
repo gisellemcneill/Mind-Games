@@ -31,6 +31,7 @@ public class HakymaBoss : MonoBehaviour
     public BossStats stats; //reference to scriptable object
     public PlayerStats playerStats;
     public PlayerFight playerFight; //reference to player
+    public AudioManager audioManager; //reference to audioManager
     public HealthBar healthBar; //reference to healthBar object
     public HealthBar mashBar;
     public GameObject mashGameBar;
@@ -80,6 +81,8 @@ public class HakymaBoss : MonoBehaviour
 
         startSpot = circle.transform.position; //store intiial spot
 
+        audioManager.PlayKnifeSheath(); //play knife sheath sound
+
         //Later it will need to be intro
         currentState = FightState.Phase1; //Set current state
     }
@@ -124,6 +127,7 @@ public class HakymaBoss : MonoBehaviour
         }
 
         float newHealth = currentHealth - amount; 
+        audioManager.PlaySingleKnife();
 
 
         currentHealth = Mathf.Clamp(newHealth, 0, stats.maxHealth);

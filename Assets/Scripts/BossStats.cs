@@ -9,8 +9,10 @@ public class BossStats : ScriptableObject
     public float timeOut = 90f; //in seconds
     public float enrageSpeed = .7f; // speed up attacks
     public float enrageDamage = 1.5f; //boost damage during enrage
+    public float enrageStart = .2f; //WHen enrage state starts
+    public float enrageRecoverHealth = .7f; //percentage of health that gets recovered
     public float counterAttackBonusDamage = 15f; // bonus damage added to reg damage when counter is hit
-    public float counterBuffer = 1.5f; //amount of seconds before boss recovers
+    public float counterBuffer = 1f; //amount of seconds before boss recovers
     public int[] comboLengthPerPhase; // array that will store the number of keys per phase
     public int[] mashCountPerPhase; // array that will store the number of keys per phase
     public int[] memoryLengthPerPhase; // array that will store the number of keys per phase

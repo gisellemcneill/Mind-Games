@@ -1,5 +1,4 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 public enum AttackState //What State is the boss currently in
@@ -39,6 +38,7 @@ public class HakymaBoss : MonoBehaviour
     public GameObject circle;//Reference to circle that appears
     public GameObject rectangle; //Reference to rectangle that appears
     public GameObject mamaMadTimer; //Refernce to rectangle that acts as a timer
+    public GameObject enragedPanel; //Reference to panel that shows when enraged
 
     //[Header ("States")]
     private FightState currentState; //current state of boss health
@@ -49,6 +49,7 @@ public class HakymaBoss : MonoBehaviour
     private float stateTimer; //used for attackState
     private int currentAttack; 
     private float currentHealth; //boss current health 
+    private bool isEnraged; // is boss in enrage mode? 
 
     [Header ("Text References")]
     public TMP_Text telegraphText; 
@@ -90,6 +91,30 @@ public class HakymaBoss : MonoBehaviour
         hakymaImage.transform.localScale = new Vector3(scale, scale, 1);
     }
 
+    float getInputWindow()
+    {
+        float window = stats.attacks[currentAttack].inputWindow;
+
+        if (isEnraged)
+        {
+            window *= stats.enrageSpeed; //speeds up boss attacks when enraged
+        }
+
+        return window;
+    }
+
+    float getCoolDown()
+    {
+        float coolDown = stats.attacks[currentAttack].coolDown;
+
+        if (isEnraged)
+        {
+            coolDown *= stats.enrageSpeed; //speeds up coolDowns when enraged
+        }
+
+        return coolDown;
+    }
+
     //Take Damage
     public void TakeDamage(float amount)
     {
@@ -103,14 +128,42 @@ public class HakymaBoss : MonoBehaviour
 
         currentHealth = Mathf.Clamp(newHealth, 0, stats.maxHealth);
         healthBar.setHealth(currentHealth);
+
+        if(!isEnraged && currentHealth <= stats.enrageStart * stats.maxHealth)
+        {
+            Enrage();
+        }
         CheckPhase();
 
+    }
+
+    public void Enrage()
+    {
+        isEnraged = true; 
+        currentHealth = stats.enrageRecoverHealth * stats.maxHealth;
+        healthBar.setHealth(currentHealth);
+        enragedPanel.SetActive(true);
+
+        SetHakymaImage(Color.tomato, 1.75f);
     }
 
     //CheckPhase
     public void CheckPhase()
     {
         float healthPercentage = currentHealth / stats.maxHealth;
+
+        //Check if boss is in enraged mode
+        if (isEnraged)
+        {
+            if(FightState.Defeated == currentState)
+            {
+                playerFight.Win();
+            }
+            else
+            {
+                ChangeState(FightState.Phase3);
+            }
+        }
 
         if(healthPercentage <= 0)
         {
@@ -205,20 +258,31 @@ public class HakymaBoss : MonoBehaviour
                     SetUpMamaMad();
                     break; 
             }
-            
-            SetHakymaImage(Color.yellow, 1f);
+
+
+            if (isEnraged)
+            {
+                SetHakymaImage(Color.yellow, 1.75f);
+            }else{
+                SetHakymaImage(Color.yellow, 1f);
+            }
+
             currentAttackState = AttackState.Telegraph; //Update state
             stateTimer = stats.attacks[currentAttack].telegraphTime; //How long the telegraph is displayed
-            //Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer + " ,current attack: " + stats.attacks[currentAttack].attackName);
 
         //Check if attackState is Telegraph and if timer is at 0
         }else if(currentAttackState == AttackState.Telegraph && stateTimer <= 0)
         {
 
-            SetHakymaImage(Color.red, 1.5f);
+            if (isEnraged)
+            {
+                SetHakymaImage(Color.red, 1.75f);
+            }else{
+                SetHakymaImage(Color.red, 1f);
+            }
+
             currentAttackState = AttackState.Attack;
             stateTimer = stats.attacks[currentAttack].inputWindow; //how long the player has to respond
-            //Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
 
         //Check if attackState is Attack and if timer is at 0
         }else if(currentAttackState == AttackState.Attack)
@@ -248,7 +312,6 @@ public class HakymaBoss : MonoBehaviour
         {
             currentAttackState = AttackState.Idle;
             stateTimer = .5f; //buffer
-            //Debug.Log("AttackState = " + currentAttackState + " , timer: " + stateTimer);
         }
     }
 
@@ -274,7 +337,7 @@ public class HakymaBoss : MonoBehaviour
         circle.SetActive(true);
 
         //Calulate the amount of time remaining for user input
-        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+        float timeRemaining = stateTimer / getInputWindow();
 
         //scale the UI timer to the time remaining
         circle.transform.localScale = new Vector3(timeRemaining, timeRemaining, 1);
@@ -318,8 +381,6 @@ public class HakymaBoss : MonoBehaviour
         //Pick a new random spot
         Transform newSpot = promptSpots[Random.Range(0, promptSpots.Length)];
 
-        //Move text and circle object
-        //attackKeyText.transform.position = newSpot.position;
         circle.transform.position = newSpot.position;
     }
 
@@ -361,7 +422,7 @@ public class HakymaBoss : MonoBehaviour
         circle.SetActive(true);
             
         //Calulate the amount of time remaining for user input
-        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+        float timeRemaining = stateTimer / getInputWindow();
 
         //scale the UI timer to the time remaining
         circle.transform.localScale = new Vector3(timeRemaining, timeRemaining, 1);
@@ -383,7 +444,7 @@ public class HakymaBoss : MonoBehaviour
             else
             {
                 MovePrompt();
-                stateTimer = stats.attacks[currentAttack].inputWindow;
+                stateTimer = getInputWindow();
             }
         }
         else if (Input.anyKeyDown) //Wrong input == fail
@@ -434,7 +495,7 @@ public class HakymaBoss : MonoBehaviour
 
         mashKey = KeyCode.Space;
         mashCount = 0; 
-        telegraphText.text = "Mash the space bar!";
+        telegraphText.text = "She is Choking You!!";
         telegraphText.gameObject.SetActive(true);
     }
 
@@ -450,7 +511,7 @@ public class HakymaBoss : MonoBehaviour
         circle.transform.position = chokeTimerPosition.position;
             
         //Calulate the amount of time remaining for user input
-        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+        float timeRemaining = stateTimer / getInputWindow();
 
         //scale the UI timer to the time remaining
         circle.transform.localScale = new Vector3(timeRemaining, timeRemaining, 1);
@@ -559,7 +620,7 @@ public class HakymaBoss : MonoBehaviour
         }
 
         //Calulate the amount of time remaining for user input
-        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+        float timeRemaining = stateTimer / getInputWindow();
 
         //scale the UI timer to the time remaining (only width not height)
         mamaMadTimer.transform.localScale = new Vector3(timeRemaining, 1, 1);
@@ -609,7 +670,7 @@ public class HakymaBoss : MonoBehaviour
     {
 
         //Calculate how long it took for user to enter input
-        timeTaken = stats.attacks[currentAttack].inputWindow - stateTimer;
+        timeTaken = getInputWindow() - stateTimer;
 
         //See if user input fell within the perfect window frame && that correct key was hit
         if(timeTaken <= stats.attacks[currentAttack].perfectWindow &&
@@ -633,9 +694,18 @@ public class HakymaBoss : MonoBehaviour
 
 
         //if failed == player takes damage
-        if(currentAttackResult == AttackResult.Fail)
-        playerFight.TakeDamage(stats.attacks[currentAttack].damage);
-    
+        if(currentAttackResult == AttackResult.Fail){
+
+            if (isEnraged)
+            {
+                playerFight.TakeDamage(stats.attacks[currentAttack].damage * stats.enrageDamage);
+            }
+            else
+            {
+               playerFight.TakeDamage(stats.attacks[currentAttack].damage); 
+            }
+        }
+
         //Turn off UI elements
         circle.SetActive(false);
         attackResultText.gameObject.SetActive(false);
@@ -643,7 +713,7 @@ public class HakymaBoss : MonoBehaviour
 
         //Set state for Cooldown and update timer
         currentAttackState = AttackState.Cooldown;
-        stateTimer = stats.attacks[currentAttack].coolDown;
+        stateTimer = getCoolDown();
 
         //attackKeyText.transform.position = startSpot;
         circle.transform.position = startSpot;
@@ -652,6 +722,13 @@ public class HakymaBoss : MonoBehaviour
         mamaMadText.gameObject.SetActive(false);
         mamaMadTimer.gameObject.SetActive(false);
         rectangle.SetActive(false);
+
+        if (isEnraged)
+        {
+            SetHakymaImage(Color.tomato, 1.75f);
+        
+        }else{
         SetHakymaImage(Color.white, 1f);
+        }
     }
 }

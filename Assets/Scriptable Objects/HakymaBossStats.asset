@@ -20,19 +20,20 @@ MonoBehaviour:
   enrageDamage: 1.5
   counterAttackBonusDamage: 15
   counterBuffer: 10
+  comboLengthPerPhase: 030000000400000005000000
   attacks:
   - attackName: Knife Jab
-    telegraphTime: 1.5
-    inputWindow: 3
+    telegraphTime: 1
+    inputWindow: 1.5
     coolDown: 1
     damage: 10
-    perfectWindow: 0
+    perfectWindow: 0.25
   - attackName: Combo Knife Attack
-    telegraphTime: 1.5
+    telegraphTime: 1
     inputWindow: 1.5
     coolDown: 2
     damage: 20
-    perfectWindow: 0
+    perfectWindow: 1.5
   - attackName: Chokehold
     telegraphTime: 1
     inputWindow: 1

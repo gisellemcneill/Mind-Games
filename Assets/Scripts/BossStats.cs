@@ -12,6 +12,7 @@ public class BossStats : ScriptableObject
     public float counterAttackBonusDamage = 15f; // bonus damage added to reg damage when counter is hit
     public float counterBuffer = 1.5f; //amount of seconds before boss recovers
     public int[] comboLengthPerPhase; // array that will store the number of keys per phase
+    public int[] mashCountPerPhase; // array that will store the number of keys per phase
     public AttackStats[] attacks; 
 }
 

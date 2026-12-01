@@ -35,6 +35,8 @@ public class HakymaBoss : MonoBehaviour
     public PlayerStats playerStats;
     public PlayerFight playerFight; //reference to player
     public HealthBar healthBar; //reference to healthBar object
+    public HealthBar mashBar;
+    public GameObject mashGameBar;
     public Image hakymaImage; //reference to UI image
     public GameObject circle;//Reference to circle that appears
 
@@ -52,6 +54,7 @@ public class HakymaBoss : MonoBehaviour
     public TMP_Text telegraphText; 
     public TMP_Text attackKeyText;
     public TMP_Text attackResultText;
+    public TMP_Text chokeText;
      
     //[Header ("Attack Information")]
     private KeyCode targetKey; //Which key needs to be entered
@@ -60,6 +63,10 @@ public class HakymaBoss : MonoBehaviour
     private int comboIndex; //Index of current key 
     public Transform[] promptSpots; //array of transforms to mark locations
     private Vector3 startSpot; //reference to where the text starts
+    private KeyCode mashKey; //the space bar that needs to be mashed
+    private int mashCount; //player input count
+    private int mashTarget; //How many times the button needs to be mashed
+    public Transform chokeTimerPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -160,7 +167,7 @@ public class HakymaBoss : MonoBehaviour
         if(currentAttackState == AttackState.Idle && stateTimer <= 0)
         {
             //Check what phase the boss is in fighting
-            /*switch (currentState)
+            switch (currentState)
             {
                 case FightState.Phase1:
                     currentAttack = Random.Range(0, 2); //attack 1 & 2
@@ -170,13 +177,13 @@ public class HakymaBoss : MonoBehaviour
                     currentAttack = Random.Range(0, 3); //attack 1, 2 & 3
                     break;
                 
-                case FightState.Phase3:
+                /*case FightState.Phase3:
                     currentAttack = Random.Range(0, 4); //attack 1, 2, 3 & 4
-                    break;
+                    break;*/
 
-            }*/
-
-            currentAttack = 1;
+            }
+        
+            currentAttack = Random.Range(0, 3); //Testing
 
             //Set up Telegraph to display
             switch (currentAttack)
@@ -189,11 +196,11 @@ public class HakymaBoss : MonoBehaviour
                     SetUpCombo();
                     break;
                 
-                /*case 2:
+                case 2:
                     SetUpChoke();
                     break;
                 
-                case 3:
+                /*case 3:
                     SetUpMamaMad();
                     break; */
             }
@@ -226,11 +233,11 @@ public class HakymaBoss : MonoBehaviour
                     StartCombo();
                     break;
                 
-                /*case 2:
+                case 2:
                     StartChoke();
                     break;
                 
-                case 3:
+                /*case 3:
                     StartMamaMad();
                     break; */
             }
@@ -397,6 +404,87 @@ public class HakymaBoss : MonoBehaviour
         //If attack result state is not still waiting
         if(currentAttackResult != AttackResult.InProgress) 
         {
+            HandleAttackResult();
+        } 
+
+    }
+
+    public void SetUpChoke()
+    {
+        //Find the length depending on the stage
+        switch(currentState){
+            case FightState.Phase1:
+                mashTarget = stats.mashCountPerPhase[0];
+                break;
+
+            case FightState.Phase2:
+                mashTarget = stats.mashCountPerPhase[1];
+                break;
+            
+            case FightState.Phase3:
+                mashTarget = stats.mashCountPerPhase[2];
+                break;
+        }
+
+        mashBar.setMaximumHealth(mashTarget);
+        mashBar.setHealth(0);
+
+        mashKey = KeyCode.Space;
+        mashCount = 0; 
+        telegraphText.gameObject.SetActive(true);
+    }
+
+    public void StartChoke()
+    {
+        telegraphText.gameObject.SetActive(false);
+        chokeText.gameObject.SetActive(true);
+        mashGameBar.gameObject.SetActive(true);
+        
+        attackKeyText.text = mashKey.ToString();
+        circle.SetActive(true);
+
+        circle.transform.position = chokeTimerPosition.position;
+            
+        //Calulate the amount of time remaining for user input
+        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+
+        //scale the UI timer to the time remaining
+        circle.transform.localScale = new Vector3(timeRemaining, timeRemaining, 1);
+
+        //Change AttackResult state to in progress at beginning of attack
+        currentAttackResult = AttackResult.InProgress;
+
+        //Check for player input every frame
+        if (Input.GetKeyDown(mashKey)) //Was it the right input == coutner
+        {
+
+            mashCount++; //increase count
+            mashBar.setHealth(mashCount);
+
+            //Check if all keys have been hit
+            if(mashCount >= mashTarget)
+            {
+                currentAttackResult = AttackResult.Success;
+            }
+
+        }
+        else if (stateTimer <= 0) //Ran out of time == fail
+        {
+
+            currentAttackResult = AttackResult.Fail;
+        }
+        else //wait for input
+        {
+                
+            currentAttackResult = AttackResult.InProgress;   
+            
+        }
+
+        //If attack result state is not still waiting
+        if(currentAttackResult != AttackResult.InProgress) 
+        {
+            mashGameBar.gameObject.SetActive(false);
+            chokeText.gameObject.SetActive(false);
             HandleAttackResult();
         } 
 

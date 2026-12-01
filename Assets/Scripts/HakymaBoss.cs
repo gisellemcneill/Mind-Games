@@ -143,6 +143,7 @@ public class HakymaBoss : MonoBehaviour
 
     public void Enrage()
     {
+        audioManager.PlayEnrageScream();
         isEnraged = true; 
         currentHealth = stats.enrageRecoverHealth * stats.maxHealth;
         healthBar.setHealth(currentHealth);

@@ -1,9 +1,7 @@
-using System.Diagnostics;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.UI;
-
 public enum AttackState //What State is the boss currently in
 {
     Idle, 
@@ -39,6 +37,8 @@ public class HakymaBoss : MonoBehaviour
     public GameObject mashGameBar;
     public Image hakymaImage; //reference to UI image
     public GameObject circle;//Reference to circle that appears
+    public GameObject rectangle; //Reference to rectangle that appears
+    public GameObject mamaMadTimer; //Refernce to rectangle that acts as a timer
 
     //[Header ("States")]
     private FightState currentState; //current state of boss health
@@ -55,6 +55,7 @@ public class HakymaBoss : MonoBehaviour
     public TMP_Text attackKeyText;
     public TMP_Text attackResultText;
     public TMP_Text chokeText;
+    public TMP_Text mamaMadText;
      
     //[Header ("Attack Information")]
     private KeyCode targetKey; //Which key needs to be entered
@@ -257,6 +258,7 @@ public class HakymaBoss : MonoBehaviour
         targetKey = (KeyCode)Random.Range((int)KeyCode.A, (int)KeyCode.Z + 1);
 
         //Display Telegraph Text
+        telegraphText.text = "Press key to counter";
         telegraphText.gameObject.SetActive(true);
 
     }
@@ -346,6 +348,7 @@ public class HakymaBoss : MonoBehaviour
 
         //Set initial index and turn on text
         comboIndex = 0; 
+        telegraphText.text = "Enter all keys in combo";
         telegraphText.gameObject.SetActive(true);
     }
 
@@ -431,6 +434,7 @@ public class HakymaBoss : MonoBehaviour
 
         mashKey = KeyCode.Space;
         mashCount = 0; 
+        telegraphText.text = "Mash the space bar!";
         telegraphText.gameObject.SetActive(true);
     }
 
@@ -490,6 +494,117 @@ public class HakymaBoss : MonoBehaviour
 
     }
 
+    public void SetUpMamaMad()
+    {
+
+        KeyCode[] mamaMadKeyPool = {KeyCode.H, KeyCode.A, KeyCode.K, KeyCode.Y,
+                                                    KeyCode.M, KeyCode.A}; // Spells out H-A-K-Y-M-A
+
+        //Find the length depending on the stage
+        switch(currentState){
+            case FightState.Phase1:
+                comboKeys = new KeyCode[stats.memoryLengthPerPhase[0]];
+                break;
+
+            case FightState.Phase2:
+                comboKeys = new KeyCode[stats.memoryLengthPerPhase[1]];
+                break;
+            
+            case FightState.Phase3:
+                comboKeys = new KeyCode[stats.memoryLengthPerPhase[2]];
+                break;
+        }
+
+        //Fill the array with random keys
+        for(int i = 0; i < comboKeys.Length; i++)
+        {
+            comboKeys[i] = mamaMadKeyPool[Random.Range(0, mamaMadKeyPool.Length)];
+        }
+
+        //Set initial index and turn on text
+        comboIndex = 0; 
+        telegraphText.text = "Remember this combo: ";
+        telegraphText.gameObject.SetActive(true);
+
+                //Store combo as one string
+        string comboString = "";
+
+        //Add all letters in combo to string
+        for(int i = 0; i < comboKeys.Length; i++)
+        {
+            comboString += comboKeys[i].ToString() + " ";
+        }
+
+        mamaMadText.text = comboString;
+        rectangle.SetActive(true);
+        mamaMadText.gameObject.SetActive(true);
+    }
+
+    public void StartMamaMad()
+    {
+        telegraphText.gameObject.SetActive(false);
+        mamaMadTimer.gameObject.SetActive(true);
+
+        //Display string to user
+        mamaMadText.text = "";
+
+        //Display combo with underscrores to user
+        for(int i = 0; i < comboKeys.Length; i++)
+        {
+            if(i < comboIndex){
+                mamaMadText.text += comboKeys[i].ToString() + " ";
+            }else{
+                mamaMadText.text += "_ ";   
+            }
+        }
+
+        //Calulate the amount of time remaining for user input
+        float timeRemaining = stateTimer / stats.attacks[currentAttack].inputWindow;
+
+        //scale the UI timer to the time remaining (only width not height)
+        mamaMadTimer.transform.localScale = new Vector3(timeRemaining, 1, 1);
+
+        //Change AttackResult state to in progress at beginning of attack
+        currentAttackResult = AttackResult.InProgress;
+
+        //Check for player input every frame
+        if (Input.GetKeyDown(comboKeys[comboIndex])) //Was it the right input == coutner
+        {
+
+            comboIndex++; //increase index
+
+            //Check if all keys have been hit
+            if(comboIndex >= comboKeys.Length)
+            {
+                currentAttackResult = AttackResult.Success;
+            }
+        }
+        else if (Input.anyKeyDown) //Wrong input == fail
+        {
+
+            currentAttackResult = AttackResult.Fail;
+            
+        }
+        else if (stateTimer <= 0) //Ran out of time == fail
+        {
+
+            currentAttackResult = AttackResult.Fail;
+        }
+        else //wait for input
+        {
+                
+            currentAttackResult = AttackResult.InProgress;   
+            
+        }
+
+        //If attack result state is not still waiting
+        if(currentAttackResult != AttackResult.InProgress) 
+        {
+            HandleAttackResult();
+        } 
+
+    }
+
     public void HandleAttackResult()
     {
 
@@ -533,6 +648,10 @@ public class HakymaBoss : MonoBehaviour
         //attackKeyText.transform.position = startSpot;
         circle.transform.position = startSpot;
 
+        //mamaMad cleanup
+        mamaMadText.gameObject.SetActive(false);
+        mamaMadTimer.gameObject.SetActive(false);
+        rectangle.SetActive(false);
         SetHakymaImage(Color.white, 1f);
     }
 }

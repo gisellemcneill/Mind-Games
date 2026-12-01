@@ -13,6 +13,7 @@ public class BossStats : ScriptableObject
     public float counterBuffer = 1.5f; //amount of seconds before boss recovers
     public int[] comboLengthPerPhase; // array that will store the number of keys per phase
     public int[] mashCountPerPhase; // array that will store the number of keys per phase
+    public int[] memoryLengthPerPhase; // array that will store the number of keys per phase
     public AttackStats[] attacks; 
 }
 

@@ -20,8 +20,9 @@ MonoBehaviour:
   enrageDamage: 1.5
   counterAttackBonusDamage: 15
   counterBuffer: 10
-  comboLengthPerPhase: 030000000400000005000000
+  comboLengthPerPhase: 030000000500000007000000
   mashCountPerPhase: 140000002800000032000000
+  memoryLengthPerPhase: 040000000600000008000000
   attacks:
   - attackName: Knife Jab
     telegraphTime: 1
@@ -42,8 +43,8 @@ MonoBehaviour:
     damage: 20
     perfectWindow: 3
   - attackName: MAMA MAD
-    telegraphTime: 1
-    inputWindow: 1
-    coolDown: 4
+    telegraphTime: 1.5
+    inputWindow: 3
+    coolDown: 1
     damage: 50
-    perfectWindow: 0
+    perfectWindow: 1.5

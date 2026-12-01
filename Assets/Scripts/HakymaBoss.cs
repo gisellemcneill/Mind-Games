@@ -178,13 +178,13 @@ public class HakymaBoss : MonoBehaviour
                     currentAttack = Random.Range(0, 3); //attack 1, 2 & 3
                     break;
                 
-                /*case FightState.Phase3:
+                case FightState.Phase3:
                     currentAttack = Random.Range(0, 4); //attack 1, 2, 3 & 4
-                    break;*/
+                    break;
 
             }
         
-            currentAttack = Random.Range(0, 3); //Testing
+            currentAttack = Random.Range(0, 3); 
 
             //Set up Telegraph to display
             switch (currentAttack)
@@ -201,9 +201,9 @@ public class HakymaBoss : MonoBehaviour
                     SetUpChoke();
                     break;
                 
-                /*case 3:
+                case 3:
                     SetUpMamaMad();
-                    break; */
+                    break; 
             }
             
             SetHakymaImage(Color.yellow, 1f);
@@ -238,9 +238,9 @@ public class HakymaBoss : MonoBehaviour
                     StartChoke();
                     break;
                 
-                /*case 3:
+                case 3:
                     StartMamaMad();
-                    break; */
+                    break; 
             }
 
         //Check if attackState is Cooldown and if timer is at 0

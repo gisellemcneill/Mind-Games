@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 017861ca663c043c4967a5f5e1f892c2, type: 3}
   m_Name: HakymaBossStats
   m_EditorClassIdentifier: Assembly-CSharp::BossStats
-  maxHealth: 175
+  maxHealth: 40
   phase2Start: 0.66
   phase3Start: 0.33
   timeOut: 90
@@ -23,7 +23,7 @@ MonoBehaviour:
   counterAttackBonusDamage: 15
   counterBuffer: 10
   comboLengthPerPhase: 030000000500000007000000
-  mashCountPerPhase: 140000002800000032000000
+  mashCountPerPhase: 14000000230000002d000000
   memoryLengthPerPhase: 040000000400000005000000
   attacks:
   - attackName: Knife Jab
@@ -48,5 +48,5 @@ MonoBehaviour:
     telegraphTime: 1.5
     inputWindow: 3
     coolDown: 1
-    damage: 50
+    damage: 30
     perfectWindow: 1.5

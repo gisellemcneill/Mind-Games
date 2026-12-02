@@ -159,15 +159,15 @@ public class HakymaBoss : MonoBehaviour
         //Check if boss is in enraged mode
         if (isEnraged)
         {
-            if(FightState.Defeated == currentState)
+            if(currentHealth <= 0)
             {
-                playerFight.Win();
+                ChangeState(FightState.Defeated);
             }
             else
             {
                 ChangeState(FightState.Phase3);
-                return;
             }
+            return;
         }
 
         if(healthPercentage <= 0)

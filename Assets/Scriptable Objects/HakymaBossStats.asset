@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 017861ca663c043c4967a5f5e1f892c2, type: 3}
   m_Name: HakymaBossStats
   m_EditorClassIdentifier: Assembly-CSharp::BossStats
-  maxHealth: 40
+  maxHealth: 175
   phase2Start: 0.66
   phase3Start: 0.33
   timeOut: 90

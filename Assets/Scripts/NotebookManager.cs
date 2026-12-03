@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class NotebookManager : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class NotebookManager : MonoBehaviour
     public List<string> collectedNoteTitles = new List<string>(); // A list to store the titles of the collected notes
     private int currentPage; // The current page index of the notebook
 
+    public GameObject mapPanel; // The panel that displays the map
+    public GameObject nextButton;
+    public GameObject backButton;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,12 +28,14 @@ public class NotebookManager : MonoBehaviour
     public void Open()
     {
         notebookPanel.SetActive(true); // Show the notebook panel
+        Time.timeScale = 0f; // Pause the game
         ShowCurrentNote();
     }
 
     public void Close()
     {
         notebookPanel.SetActive(false); // Hide the notebook panel
+        Time.timeScale = 1f; // Resume the game
     }
 
     public void AddNote(string id, string noteText, string noteTitle)
@@ -97,6 +104,27 @@ public class NotebookManager : MonoBehaviour
             currentPage = collectedNotes.Count - 1; // Loop back to the last note if at the beginning
             ShowCurrentNote(); // Show the last note
         }
+    }
+
+    public void OpenNotes() {
+        mapPanel.SetActive(false);
+        nextButton.SetActive(true);
+        backButton.SetActive(true);
+        ShowCurrentNote();
+    }
+
+    public void OpenMap() {
+        mapPanel.SetActive(true);
+        notebookText.text = "";
+        pageCounterText.text = "";
+        noteTitle.text = "";
+        nextButton.SetActive(false);
+        backButton.SetActive(false);
+    }
+
+    public void ReturnToMainMenu() {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
     }
 
 }

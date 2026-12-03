@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine.SceneManagement;
@@ -14,6 +15,7 @@ public class SaveData
     public bool doorUnlocked; // A boolean to store the state of the door (locked/unlocked)
     public bool introSeen; // boolean to store if the intro has been viewed
     public RoomNavigation.Side currentSide; // The current side of the room that the player is on
+    public string sceneName; // The current scene that the player is in
     public List<string> revealIDs = new List<string>(); // A list to store whcih reveals have happened in the room
 
 }
@@ -29,10 +31,14 @@ public class SaveManager : MonoBehaviour
     public List<PaperPickup> paperPickedUp = new List<PaperPickup>(); // A list to store the papers that have been picked up by the player
 
     private string saveFilePath; // The path to the save file
+    public static bool loadSavedGame = false;
 
     void Start()
     {
         saveFilePath = Application.persistentDataPath + "/savegame.json"; // Set the path to the save file
+        if (loadSavedGame) {
+            StartCoroutine(LoadSavedGame());
+        }
     }
 
     public void SaveGame()
@@ -45,12 +51,17 @@ public class SaveManager : MonoBehaviour
         saveData.collectedNoteTitlesJSON = notebookManager.collectedNoteTitles;
 
         // Save the state of the door from the KeyPadUI
-        saveData.doorUnlocked = keyPadUI.doorUnlocked;
+        if (keyPadUI != null) {
+            saveData.doorUnlocked = keyPadUI.doorUnlocked;
+        }
 
         saveData.introSeen = openingScene.introSeen; 
 
         // Save the current side of the room from the RoomNavigation
         saveData.currentSide = roomNavigation.currentSide;
+
+        // Save the current scene
+        saveData.sceneName = SceneManager.GetActiveScene().name;
 
         // Save the revealIDs from the Reveal scripts
         foreach (Reveal reveal in reveals)
@@ -85,7 +96,7 @@ public class SaveManager : MonoBehaviour
         notebookManager.LoadNotes(saveData.collectedNotesJSON, saveData.collectedNoteIDsJSON, saveData.collectedNoteTitlesJSON); // Load the collected notes, note IDs, and note titles into the NotebookManager
 
         // Load the state of the door into the KeyPadUI
-        if(saveData.doorUnlocked)
+        if(keyPadUI != null && saveData.doorUnlocked)
         {
             keyPadUI.unlockDoor(); // Call the unlockDoor method to unlock the door;
         }
@@ -112,6 +123,12 @@ public class SaveManager : MonoBehaviour
                 paper.HidePaper(); // Call the HidePaper method to hide the note
             }
         }
+    }
+
+    IEnumerator LoadSavedGame() {
+        yield return null;
+        LoadGame();
+        loadSavedGame = false;
     }
 
     public void ResetGame()

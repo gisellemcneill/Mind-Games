@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class KeyPadUI : MonoBehaviour
 {
@@ -28,6 +29,8 @@ public class KeyPadUI : MonoBehaviour
     private bool gameOver = false; // Tracks whether the game is over
 
     public GameObject gameOverPanel;
+
+    public string gameplaySceneName;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -121,6 +124,8 @@ public class KeyPadUI : MonoBehaviour
 
             obj.SetActive(true); // Show the objects that should be shown when the door is unlocked
         }
+
+        SceneManager.LoadScene(gameplaySceneName);
 
     }
 

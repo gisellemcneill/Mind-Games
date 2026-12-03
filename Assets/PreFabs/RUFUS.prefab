@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   interactionMessage: Professor, Book, Student, Water, Projector
+  speakerPicture: {fileID: 0}
   highlight: {fileID: 5280950695701739469}
   dialogueManager: {fileID: 0}
 --- !u!1 &5280950695701739469

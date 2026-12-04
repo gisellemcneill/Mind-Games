@@ -213,6 +213,11 @@ public class HakymaBoss : MonoBehaviour
     void Update()
     {
 
+        if(Time.timeScale == 0f)
+        {
+            return;
+        }
+
         //Check if player is dead or boss is dead
         if (playerFight.isFightOver || currentState == FightState.Defeated)
         {
@@ -353,7 +358,7 @@ public class HakymaBoss : MonoBehaviour
         {
             currentAttackResult = AttackResult.Success;
         }
-        else if (Input.anyKeyDown) //Wrong input == fail
+        else if (Input.anyKeyDown && !Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1)) //Wrong input == fail
         {
             currentAttackResult = AttackResult.Fail;
         }
@@ -450,7 +455,7 @@ public class HakymaBoss : MonoBehaviour
                 stateTimer = getInputWindow();
             }
         }
-        else if (Input.anyKeyDown) //Wrong input == fail
+        else if (Input.anyKeyDown && !Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1)) //Wrong input == fail
         {
 
             currentAttackResult = AttackResult.Fail;
@@ -643,7 +648,7 @@ public class HakymaBoss : MonoBehaviour
                 currentAttackResult = AttackResult.Success;
             }
         }
-        else if (Input.anyKeyDown) //Wrong input == fail
+        else if (Input.anyKeyDown && !Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1)) //Wrong input == fail
         {
 
             currentAttackResult = AttackResult.Fail;

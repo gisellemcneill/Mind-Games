@@ -281,7 +281,7 @@ public class HakymaBoss : MonoBehaviour
             {
                 SetHakymaImage(Color.red, 1.75f);
             }else{
-                SetHakymaImage(Color.red, 1f);
+                SetHakymaImage(Color.red, 1.5f);
             }
 
             currentAttackState = AttackState.Attack;

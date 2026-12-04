@@ -19,29 +19,29 @@ MonoBehaviour:
   enrageSpeed: 0.7
   enrageDamage: 1.5
   enrageStart: 0.2
-  enrageRecoverHealth: 0.7
+  enrageRecoverHealth: 0.8
   counterAttackBonusDamage: 15
   counterBuffer: 10
-  comboLengthPerPhase: 030000000500000007000000
-  mashCountPerPhase: 14000000230000002d000000
+  comboLengthPerPhase: 050000000600000007000000
+  mashCountPerPhase: 140000001b00000023000000
   memoryLengthPerPhase: 040000000400000005000000
   attacks:
   - attackName: Knife Jab
     telegraphTime: 1
-    inputWindow: 1.5
-    coolDown: 0.5
+    inputWindow: 1
+    coolDown: 0.25
     damage: 10
     perfectWindow: 0.25
   - attackName: Combo Knife Attack
     telegraphTime: 1
     inputWindow: 1.5
-    coolDown: 1
+    coolDown: 0.5
     damage: 15
-    perfectWindow: 1.5
+    perfectWindow: 1
   - attackName: Chokehold
     telegraphTime: 1
     inputWindow: 6
-    coolDown: 1.5
+    coolDown: 0.75
     damage: 20
     perfectWindow: 3
   - attackName: MAMA MAD

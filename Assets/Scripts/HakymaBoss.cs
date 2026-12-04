@@ -40,6 +40,7 @@ public class HakymaBoss : MonoBehaviour
     public GameObject rectangle; //Reference to rectangle that appears
     public GameObject mamaMadTimer; //Refernce to rectangle that acts as a timer
     public GameObject enragedPanel; //Reference to panel that shows when enraged
+    public OpeningScene bossScene;
 
     //[Header ("States")]
     private FightState currentState; //current state of boss health
@@ -84,7 +85,7 @@ public class HakymaBoss : MonoBehaviour
         audioManager.PlayKnifeSheath(); //play knife sheath sound
 
         //Later it will need to be intro
-        currentState = FightState.Phase1; //Set current state
+        currentState = FightState.Intro; //Set current state
     }
 
     //Change Hakyma color and size during fights
@@ -215,6 +216,15 @@ public class HakymaBoss : MonoBehaviour
 
         if(Time.timeScale == 0f)
         {
+            return;
+        }
+
+        if(currentState == FightState.Intro)
+        {
+            if (bossScene.introSeen)
+            {
+                ChangeState(FightState.Phase1);
+            }
             return;
         }
 

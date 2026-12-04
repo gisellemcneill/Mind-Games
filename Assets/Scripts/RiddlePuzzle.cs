@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine.UI;
 
@@ -94,7 +95,8 @@ public class RiddlePuzzle : MonoBehaviour
     }
 
     void WinPuzzle() {
-        gameWinScreen.SetActive(true);
+        SceneManager.LoadScene("BossFight");
+        //gameWinScreen.SetActive(true);
     }
 
     void OnMouseEnter() {
@@ -127,13 +129,17 @@ public class RiddlePuzzle : MonoBehaviour
             "That's... that's a person...",
             "I didn't know. I swear I didn't know...",
             "Mika...",
-            "We need to leave. Now."
+            "We need to leave.",
+            "Sounds like someone is on the other side of the door",
+            "Get your knife ready. You might have to kill another person to get out of here."
         };
 
         cutsceneSprites = new Sprite[] {
             Mika,
             Mika,
             Mika,
+            Rufus,
+            Rufus,
             Rufus,
             Rufus
         };

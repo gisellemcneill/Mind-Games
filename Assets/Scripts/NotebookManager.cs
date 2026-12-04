@@ -19,6 +19,10 @@ public class NotebookManager : MonoBehaviour
     public GameObject nextButton;
     public GameObject backButton;
 
+    public GameObject lectureHall;
+    public GameObject diningHall;
+    public GameObject dormitory;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -120,6 +124,9 @@ public class NotebookManager : MonoBehaviour
         noteTitle.text = "";
         nextButton.SetActive(false);
         backButton.SetActive(false);
+        lectureHall.SetActive(SceneManager.GetActiveScene().name == "LectureHall");
+        diningHall.SetActive(SceneManager.GetActiveScene().name == "DiningHall");
+        dormitory.SetActive(SceneManager.GetActiveScene().name == "Dormitory");
     }
 
     public void ReturnToMainMenu() {

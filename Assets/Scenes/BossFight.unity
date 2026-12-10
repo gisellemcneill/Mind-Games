@@ -2649,7 +2649,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e0151d2c7bc1bfc4a82177d0298dd56e, type: 3}
+  m_Sprite: {fileID: 448349025567289223, guid: f772d6637b12e4e4fb2bff798221b44e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9545,6 +9545,18 @@ PrefabInstance:
     - target: {fileID: 4232413444981382359, guid: 6ba3c0b9b2c664cfbb85ec90b754e43c, type: 3}
       propertyPath: m_Name
       value: DialogueBox
+      objectReference: {fileID: 0}
+    - target: {fileID: 6827565684279403858, guid: 6ba3c0b9b2c664cfbb85ec90b754e43c, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 280f3296730c942e3a002f9c182772cd, type: 2}
+    - target: {fileID: 6827565684279403858, guid: 6ba3c0b9b2c664cfbb85ec90b754e43c, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -9129423785281882653, guid: 280f3296730c942e3a002f9c182772cd, type: 2}
+    - target: {fileID: 6827565684279403858, guid: 6ba3c0b9b2c664cfbb85ec90b754e43c, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

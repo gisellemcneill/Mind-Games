@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 public enum AttackState //What State is the boss currently in
@@ -72,6 +73,19 @@ public class HakymaBoss : MonoBehaviour
     private int mashTarget; //How many times the button needs to be mashed
     public Transform chokeTimerPosition;
 
+    [Header("Bobbing")]
+    private Vector2 startPosition;
+    [SerializeField] private float bobSpeed;
+    [SerializeField] private float bobHeight;
+
+    [Header("Choking")]
+    [SerializeField] AudioSource heartbeat;
+
+    [Header("Enrage Settings")]
+    [SerializeField] AudioSource music;
+    [SerializeField] Image enrageGlow;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -86,6 +100,8 @@ public class HakymaBoss : MonoBehaviour
 
         //Later it will need to be intro
         currentState = FightState.Intro; //Set current state
+
+        startPosition = hakymaImage.rectTransform.anchoredPosition;
     }
 
     //Change Hakyma color and size during fights
@@ -144,10 +160,12 @@ public class HakymaBoss : MonoBehaviour
     public void Enrage()
     {
         audioManager.PlayEnrageScream();
+        music.pitch = .55f;
         isEnraged = true; 
         currentHealth = stats.enrageRecoverHealth * stats.maxHealth;
         healthBar.setHealth(currentHealth);
         enragedPanel.SetActive(true);
+        enrageGlow.gameObject.SetActive(true);
 
         SetHakymaImage(Color.tomato, 1.75f);
     }
@@ -219,6 +237,16 @@ public class HakymaBoss : MonoBehaviour
             return;
         }
 
+        hakymaImage.rectTransform.anchoredPosition = startPosition + Vector2.up 
+                            * Mathf.Sin(Time.time * bobSpeed) * bobHeight;
+
+        if (isEnraged)
+        {
+            Color c = enrageGlow.color;
+            c.a = .3f + Mathf.Sin(Time.time * 4f) * .15f;
+            enrageGlow.color = c;
+        }
+
         if(currentState == FightState.Intro)
         {
             if (bossScene.introSeen)
@@ -231,6 +259,7 @@ public class HakymaBoss : MonoBehaviour
         //Check if player is dead or boss is dead
         if (playerFight.isFightOver || currentState == FightState.Defeated)
         {
+            enrageGlow.gameObject.SetActive(false);
             return;
         }
 
@@ -330,6 +359,7 @@ public class HakymaBoss : MonoBehaviour
         {
             currentAttackState = AttackState.Idle;
             stateTimer = .5f; //buffer
+            attackResultText.gameObject.SetActive(false);
         }
     }
 
@@ -508,6 +538,9 @@ public class HakymaBoss : MonoBehaviour
                 break;
         }
 
+        heartbeat.pitch = 1f;
+        heartbeat.Play();
+
         mashBar.setMaximumHealth(mashTarget);
         mashBar.setHealth(0);
 
@@ -542,6 +575,7 @@ public class HakymaBoss : MonoBehaviour
         {
 
             mashCount++; //increase count
+            heartbeat.pitch = 1f + ((float) mashCount / mashTarget) * .5f;
             mashBar.setHealth(mashCount);
 
             //Check if all keys have been hit
@@ -690,6 +724,8 @@ public class HakymaBoss : MonoBehaviour
         //Calculate how long it took for user to enter input
         timeTaken = getInputWindow() - stateTimer;
 
+        heartbeat.Stop();
+
         //See if user input fell within the perfect window frame && that correct key was hit
         if(timeTaken <= stats.attacks[currentAttack].perfectWindow &&
             currentAttackResult == AttackResult.Success)
@@ -700,6 +736,7 @@ public class HakymaBoss : MonoBehaviour
         //If success == Hakyma take damage
         if (currentAttackResult == AttackResult.Success)
         {
+            attackResultText.text = "HIT";
             TakeDamage(playerStats.playerDamage);
 
         //If perfect == Hakyma takes bonus damage
@@ -707,6 +744,7 @@ public class HakymaBoss : MonoBehaviour
         {
             TakeDamage(playerStats.playerDamage + stats.counterAttackBonusDamage);
             attackResultText.gameObject.SetActive(true);
+            attackResultText.text = "PERFECT HIT!";
             audioManager.PlayKnifeCounter();
         }
 
@@ -718,18 +756,19 @@ public class HakymaBoss : MonoBehaviour
             if (isEnraged)
             {
                 playerFight.TakeDamage(stats.attacks[currentAttack].damage * stats.enrageDamage);
+                attackResultText.text = "MISS";
                 audioManager.PlayComboKnife();
             }
             else
             {
                playerFight.TakeDamage(stats.attacks[currentAttack].damage);
+               attackResultText.text = "MISS";
                 audioManager.PlaySingleKnife();
             }
         }
 
         //Turn off UI elements
         circle.SetActive(false);
-        attackResultText.gameObject.SetActive(false);
         attackKeyText.gameObject.SetActive(false);
 
         //Set state for Cooldown and update timer

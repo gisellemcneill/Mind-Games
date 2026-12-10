@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerFight : MonoBehaviour
 {
@@ -12,6 +13,12 @@ public class PlayerFight : MonoBehaviour
     private float currentHealth; //player current health 
 
     public bool isFightOver {get; private set;}
+
+    [Header("Damage Flash")]
+    [SerializeField] Image damageFlash;
+    [SerializeField] float flashDuration;
+    [SerializeField] float flashMaxAlpha; //used for transparency
+    private float flashTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,6 +38,8 @@ public class PlayerFight : MonoBehaviour
         {
             return;
         }
+
+        flashTimer = flashDuration;
 
         float newHealth = currentHealth - amount; 
 
@@ -55,5 +64,19 @@ public class PlayerFight : MonoBehaviour
     {
         GameWinPanel.SetActive(true);
         isFightOver = true;      
+    }
+
+    void Update()
+    {
+        if(flashTimer > 0)
+        {
+            flashTimer -= Time.deltaTime;
+
+            float alpha = Mathf.Max(0, flashTimer / flashDuration) * flashMaxAlpha;
+
+            Color c = damageFlash.color;
+            c.a = alpha;
+            damageFlash.color = c;
+        }
     }
 }

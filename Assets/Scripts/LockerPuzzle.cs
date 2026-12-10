@@ -21,6 +21,7 @@ public class LockerPuzzle : MonoBehaviour
     [Header("Locker Objects")]
     public GameObject chains;
     public GameObject outerDoor;
+    public GameObject innerDoor;
     public GameObject[] innerPanels;
 
     [Header("Locker Contents")]
@@ -31,6 +32,7 @@ public class LockerPuzzle : MonoBehaviour
         // Hide the locker contents until the player completes the puzzle
         gun.SetActive(false);
         note.SetActive(false);
+        innerDoor.SetActive(false);
     }
 
     public void TryUseItem(LockerPart part) {
@@ -81,6 +83,7 @@ public class LockerPuzzle : MonoBehaviour
             ShowMessage("The chains fall down.");
         } else if (currentStage == 2) {
             outerDoor.SetActive(false);
+            innerDoor.SetActive(true);
             ShowMessage("The locker swings open.");
         } else if (currentStage == 3) {
             foreach (GameObject panel in innerPanels) {

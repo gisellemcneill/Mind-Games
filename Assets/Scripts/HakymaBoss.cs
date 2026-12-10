@@ -1,5 +1,4 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 public enum AttackState //What State is the boss currently in
@@ -73,7 +72,7 @@ public class HakymaBoss : MonoBehaviour
     private int mashTarget; //How many times the button needs to be mashed
     public Transform chokeTimerPosition;
 
-    [UnitHeaderInspectable("Bobbing")]
+    [Header("Bobbing")]
     private Vector2 startPosition;
     [SerializeField] private float bobSpeed;
     [SerializeField] private float bobHeight;

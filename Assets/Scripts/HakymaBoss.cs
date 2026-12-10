@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 public enum AttackState //What State is the boss currently in
@@ -76,6 +77,9 @@ public class HakymaBoss : MonoBehaviour
     private Vector2 startPosition;
     [SerializeField] private float bobSpeed;
     [SerializeField] private float bobHeight;
+
+    [Header("Choking")]
+    [SerializeField] AudioSource heartbeat;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -520,6 +524,9 @@ public class HakymaBoss : MonoBehaviour
                 break;
         }
 
+        heartbeat.pitch = 1f;
+        heartbeat.Play();
+
         mashBar.setMaximumHealth(mashTarget);
         mashBar.setHealth(0);
 
@@ -554,6 +561,7 @@ public class HakymaBoss : MonoBehaviour
         {
 
             mashCount++; //increase count
+            heartbeat.pitch = 1f + ((float) mashCount / mashTarget) * .5f;
             mashBar.setHealth(mashCount);
 
             //Check if all keys have been hit
@@ -701,6 +709,8 @@ public class HakymaBoss : MonoBehaviour
 
         //Calculate how long it took for user to enter input
         timeTaken = getInputWindow() - stateTimer;
+
+        heartbeat.Stop();
 
         //See if user input fell within the perfect window frame && that correct key was hit
         if(timeTaken <= stats.attacks[currentAttack].perfectWindow &&

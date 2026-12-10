@@ -81,6 +81,10 @@ public class HakymaBoss : MonoBehaviour
     [Header("Choking")]
     [SerializeField] AudioSource heartbeat;
 
+    [Header("Enrage Settings")]
+    [SerializeField] AudioSource music;
+    [SerializeField] Image enrageGlow;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -156,10 +160,12 @@ public class HakymaBoss : MonoBehaviour
     public void Enrage()
     {
         audioManager.PlayEnrageScream();
+        music.pitch = .55f;
         isEnraged = true; 
         currentHealth = stats.enrageRecoverHealth * stats.maxHealth;
         healthBar.setHealth(currentHealth);
         enragedPanel.SetActive(true);
+        enrageGlow.gameObject.SetActive(true);
 
         SetHakymaImage(Color.tomato, 1.75f);
     }
@@ -234,6 +240,13 @@ public class HakymaBoss : MonoBehaviour
         hakymaImage.rectTransform.anchoredPosition = startPosition + Vector2.up 
                             * Mathf.Sin(Time.time * bobSpeed) * bobHeight;
 
+        if (isEnraged)
+        {
+            Color c = enrageGlow.color;
+            c.a = .3f + Mathf.Sin(Time.time * 4f) * .15f;
+            enrageGlow.color = c;
+        }
+
         if(currentState == FightState.Intro)
         {
             if (bossScene.introSeen)
@@ -246,6 +259,7 @@ public class HakymaBoss : MonoBehaviour
         //Check if player is dead or boss is dead
         if (playerFight.isFightOver || currentState == FightState.Defeated)
         {
+            enrageGlow.gameObject.SetActive(false);
             return;
         }
 

@@ -4,8 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class CutsceneManager : MonoBehaviour
 {
-    public TMP_Text characterName;
-    public TMP_Text dialogueText;
+    //public TMP_Text characterName;
+    //public TMP_Text dialogueText;
+    public Typewriter typeWriter;
 
     private string[] dialogueLines;
     private int currentLine = 0;
@@ -26,6 +27,12 @@ public class CutsceneManager : MonoBehaviour
     }
 
     public void AdvanceDialogue() {
+
+        if(typeWriter.IsTyping){
+            typeWriter.Complete();
+            return;
+        }
+
         currentLine++;
         if (currentLine < dialogueLines.Length) {
             DisplayLine();
@@ -35,7 +42,7 @@ public class CutsceneManager : MonoBehaviour
     }
 
     void DisplayLine() {
-        characterName.text = "Mika";
-        dialogueText.text = dialogueLines[currentLine];
+        
+        typeWriter.Play(dialogueLines[currentLine]);
     }
 }

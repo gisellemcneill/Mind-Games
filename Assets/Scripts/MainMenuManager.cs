@@ -27,7 +27,7 @@ public class MainMenuManager : MonoBehaviour
             File.Delete(saveFilePath);
         }
         Time.timeScale = 1f;
-        SceneManager.LoadScene("LectureHall");
+        SceneManager.LoadScene("OpeningCutscene");
     }
 
     public void ContinueGame() {

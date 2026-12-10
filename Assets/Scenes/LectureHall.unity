@@ -18374,12 +18374,6 @@ MonoBehaviour:
   introLines:
   - text: Ugh... My head hurts
     picture: {fileID: 0}
-  - text: Must have been all the partying last night
-    picture: {fileID: 0}
-  - text: Well hold on I remember being at the party....
-    picture: {fileID: 0}
-  - text: Then it all went black?..."
-    picture: {fileID: 0}
   - text: WAIT
     picture: {fileID: 0}
   - text: Where am I?

@@ -14,6 +14,7 @@ public class SaveData
 
     public bool doorUnlocked; // A boolean to store the state of the door (locked/unlocked)
     public bool introSeen; // boolean to store if the intro has been viewed
+    public bool gunCollected; // A boolean to store if the player collected the gun
     public RoomNavigation.Side currentSide; // The current side of the room that the player is on
     public string sceneName; // The current scene that the player is in
     public List<string> revealIDs = new List<string>(); // A list to store whcih reveals have happened in the room
@@ -29,6 +30,7 @@ public class SaveManager : MonoBehaviour
     public OpeningScene openingScene; // reference to the OpeningScene script
     public List<Reveal> reveals; // A list of all the Reveals that have happened in the room
     public List<PaperPickup> paperPickedUp = new List<PaperPickup>(); // A list to store the papers that have been picked up by the player
+    public bool gunCollected;
 
     private string saveFilePath; // The path to the save file
     public static bool loadSavedGame = false;
@@ -71,6 +73,8 @@ public class SaveManager : MonoBehaviour
                 saveData.revealIDs.Add(reveal.revealID);
             }
         }
+
+        saveData.gunCollected = gunCollected;
 
         // Convert the SaveData object to a JSON string
         string json = JsonUtility.ToJson(saveData);
@@ -123,6 +127,9 @@ public class SaveManager : MonoBehaviour
                 paper.HidePaper(); // Call the HidePaper method to hide the note
             }
         }
+
+        gunCollected = saveData.gunCollected;
+
     }
 
     IEnumerator LoadSavedGame() {

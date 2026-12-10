@@ -1685,6 +1685,22 @@ PrefabInstance:
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: aea6be61140e042e0b77fa0c117ff061, type: 3}
+    - target: {fileID: 1808484838802230523, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1287365840}
+    - target: {fileID: 1808484838802230523, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1688379101}
+    - target: {fileID: 1808484838802230523, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 1808484838802230523, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlayUIClick
+      objectReference: {fileID: 0}
     - target: {fileID: 3073911409025772141, guid: 7a7a022f992e14636b321a06a08d8c87, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -6075,6 +6091,7 @@ MonoBehaviour:
   openingScene: {fileID: 0}
   reveals: []
   paperPickedUp: []
+  gunCollected: 0
 --- !u!4 &1287365841
 Transform:
   m_ObjectHideFlags: 0
@@ -6458,9 +6475,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1287365840}
         m_TargetAssemblyTypeName: SaveManager, Assembly-CSharp
-        m_MethodName: ResetGame
+        m_MethodName: RestartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

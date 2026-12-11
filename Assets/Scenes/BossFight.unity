@@ -11223,8 +11223,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 47.3, y: 125.76}
-  m_SizeDelta: {x: 1035.012, y: 834.28}
+  m_AnchoredPosition: {x: 8.5533, y: 19.722}
+  m_SizeDelta: {x: 1511.0427, y: 1046.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2051059650
 MonoBehaviour:

@@ -21,7 +21,12 @@ public class CutsceneManager : MonoBehaviour
             "Then the power went off...",
             "I can't remember anything after that.",
             "What is this room?",
-            "Some kind of Lecture Hall?"
+            "Wait... This looks like the old abandoned college that was shut down...",
+            "My mom used to warn me about kids going missing all around the country.",
+            "Some of them turned up dead... after being forced to play some kind of twisted unethical games",
+            "This is not looking good.",
+            "I gotta find a way out of here...",
+
         };
         DisplayLine();
     }

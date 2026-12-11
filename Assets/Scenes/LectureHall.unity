@@ -18328,13 +18328,15 @@ MonoBehaviour:
   introLines:
   - text: Ugh... My head hurts
     picture: {fileID: 0}
-  - text: WAIT
+  - text: The door is locked from the outside.
     picture: {fileID: 0}
-  - text: Where am I?
+  - text: There is writing on the screen...
     picture: {fileID: 0}
-  - text: This looks like a classroom...
+  - text: '"Lets play a game, Mika"'
     picture: {fileID: 0}
-  - text: But where is everyone? and why is it so dark?...
+  - text: Oh god... okay don't panic... don't panic
+    picture: {fileID: 0}
+  - text: Its gonna be okay.. If this is a game there has to be a way out
     picture: {fileID: 0}
   - text: Meow
     picture: {fileID: 1241909661188188787, guid: 37ce6886cc7a74a13aec3718f2655dcc, type: 3}

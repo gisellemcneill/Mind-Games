@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class PlayerFight : MonoBehaviour
 {
@@ -62,8 +63,8 @@ public class PlayerFight : MonoBehaviour
 
     public void Win()
     {
-        GameWinPanel.SetActive(true);
-        isFightOver = true;      
+        isFightOver = true;  
+        SceneManager.LoadScene("EndingCutscene");    
     }
 
     void Update()

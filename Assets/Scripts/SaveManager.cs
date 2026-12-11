@@ -30,7 +30,7 @@ public class SaveManager : MonoBehaviour
     public OpeningScene openingScene; // reference to the OpeningScene script
     public List<Reveal> reveals; // A list of all the Reveals that have happened in the room
     public List<PaperPickup> paperPickedUp = new List<PaperPickup>(); // A list to store the papers that have been picked up by the player
-    public bool gunCollected;
+    public static bool gunCollected;
 
     private string saveFilePath; // The path to the save file
     public static bool loadSavedGame = false;

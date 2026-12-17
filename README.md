@@ -1,5 +1,7 @@
 # Mind Games
 
+### 🎮 [Play in your browser on itch.io](https://gisellemcneill.itch.io/mind-games)
+
 A 2D point-and-click puzzle/horror game made in Unity.
 
 Mika wakes up alone in an abandoned college with no memory of how she got there. The last thing she remembers is meeting a friend at the mall right before the power went out. Searching room by room, solving puzzles and following hints from Rufus the cat, she has to find a way out and face Hakyma.

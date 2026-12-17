@@ -1,169 +1,95 @@
-using System;
-using System.Collections;
-using System.Linq;
-using TMPro;
 using UnityEngine;
+using TMPro;
 
-/// <summary>
-/// Reveals a TMP_Text one character at a time. Put it on the same object as the text.
-///
-/// It uses maxVisibleCharacters, so rich-text tags like &lt;i&gt; or &lt;color&gt; are never
-/// shown half-typed. It runs on unscaled time, so it still types while the game is paused.
-///
-/// Usage: Play(text) to start, Complete() to skip to the end, Finished fires when it's done
-/// (whether it finished typing or Complete() was called).
-/// </summary>
-[RequireComponent(typeof(TMP_Text))]
 public class Typewriter : MonoBehaviour
 {
-    [SerializeField, Min(1)] float charsPerSecond = 40f;
-    [Tooltip("Extra pause after . , ! ? : ; (seconds). 0 = no pause.")]
-    [SerializeField, Min(0)] float punctuationPause = 0.12f;
+    [SerializeField] float charsPerSecond = 40f; 
+    [SerializeField] float punctuationPause = 0.12f; 
 
-    [Header("Sound (optional)")]
-    [SerializeField] AudioSource audioSource;
-    [SerializeField] AudioClip[] typingSounds;
-    [SerializeField, Range(0f, 1f)] float typingSfxVolume = 0.5f;
-    [SerializeField] Vector2 typingSfxPitchRange = new Vector2(0.9f, 1.1f);
-    [Tooltip("Play the blip on every Nth visible character.")]
-    [SerializeField, Min(1)] int typingSfxInterval = 2;
+    [Header("Typing Sound")]
+    [SerializeField] AudioSource audioSource; 
+    [SerializeField] AudioClip[] typingSounds; 
+    [SerializeField] float typingSfxVolume = 0.5f; 
+    [SerializeField] int typingSfxInterval = 2; 
 
-    TMP_Text label;
-    Coroutine routine;
-    bool typing;
+    private TMP_Text dialogueText; 
+    private int totalLetters; 
+    private int visibleLetters; 
+    private float letterTimer;
 
-    /// <summary>Fires when the text is fully shown, by typing or by Complete().</summary>
-    public event Action Finished;
+    public bool IsTyping { get; private set; } 
 
-    // Queries
-
-    public bool IsTyping => typing;
-
-    TMP_Text Label => label != null ? label : (label = GetComponent<TMP_Text>());
-
-    // Unity lifecycle
-
-    void OnDisable()
+    void Awake()
     {
-        // Coroutines die with the object. Don't leave text half-hidden or IsTyping stuck on.
-        if (!typing) return;
-        typing = false;
-        routine = null;
-        Label.maxVisibleCharacters = int.MaxValue;
+        dialogueText = GetComponent<TMP_Text>();
     }
 
-    private void Start()
+  
+    public void Play(string text)
     {
-        if (audioSource != null)
-        {
-            audioSource.volume = typingSfxVolume;
-        }
+        dialogueText.text = text;
+        dialogueText.ForceMeshUpdate(); 
+        totalLetters = dialogueText.textInfo.characterCount;
+
+        visibleLetters = 0;
+        dialogueText.maxVisibleCharacters = 0; 
+        letterTimer = 1f / charsPerSecond;
+
+        IsTyping = totalLetters > 0; 
     }
 
-    // Commands
-
-    /// <summary>Start typing <paramref name="text"/>. The object must be active.</summary>
-    public void Play(string text, float charsPerSecondOverride = 0f)
-    {
-        StopTyping();
-        Label.text = text ?? string.Empty;
-        Label.maxVisibleCharacters = 0;
-
-        float cps = charsPerSecondOverride > 0f ? charsPerSecondOverride : charsPerSecond;
-        typing = true; // set before starting: empty text finishes inside StartCoroutine
-        routine = StartCoroutine(TypeOut(cps));
-    }
-
-    /// <summary>Show the rest of the text right away.</summary>
     public void Complete()
     {
-        if (!typing) return;
-        StopTyping();
-        Label.maxVisibleCharacters = int.MaxValue;
-        Finished?.Invoke();
+        visibleLetters = totalLetters;
+        dialogueText.maxVisibleCharacters = totalLetters;
+        IsTyping = false;
     }
 
-    /// <summary>Stop typing and empty the text. Does not fire Finished.</summary>
-    public void Clear()
+    void Update()
     {
-        StopTyping();
-        Label.text = string.Empty;
-        Label.maxVisibleCharacters = int.MaxValue;
-    }
 
-    void StopTyping()
-    {
-        if (routine != null) StopCoroutine(routine);
-        routine = null;
-        typing = false;
-    }
-
-    IEnumerator TypeOut(float cps)
-    {
-        Label.ForceMeshUpdate();
-        TMP_TextInfo info = Label.textInfo;
-        int total = info.characterCount; // visible characters only, tags excluded
-
-        float progress = 0f;
-        int visible = 0;
-
-        while (visible < total)
+        if (!IsTyping)
         {
-            progress += cps * Time.unscaledDeltaTime;
-            int target = Mathf.Min((int)progress, total);
-            bool blippedThisFrame = false;
-            bool pause = false;
-
-            while (visible < target)
-            {
-                char c = info.characterInfo[visible].character;
-                visible++;
-
-                if (!blippedThisFrame && !char.IsWhiteSpace(c) && visible % typingSfxInterval == 0)
-                    blippedThisFrame = TryBlip();
-
-                if (punctuationPause > 0f && visible < total && IsPausePunctuation(c))
-                {
-                    pause = true;
-                    break;
-                }
-            }
-
-            Label.maxVisibleCharacters = visible;
-
-            if (pause)
-            {
-                yield return new WaitForSecondsRealtime(punctuationPause);
-                progress = visible; // don't make up the paused time in a burst
-            }
-            else
-            {
-                yield return null;
-            }
+            return;
         }
 
-        Label.maxVisibleCharacters = int.MaxValue;
-        typing = false;
-        routine = null;
-        Finished?.Invoke();
+        letterTimer -= Time.unscaledDeltaTime;
+
+        if (letterTimer <= 0)
+        {
+            visibleLetters++;
+            dialogueText.maxVisibleCharacters = visibleLetters;
+
+            char letter = dialogueText.textInfo.characterInfo[visibleLetters - 1].character;
+            PlayTypingSound(letter);
+
+            letterTimer = 1f / charsPerSecond;
+            if (letter == '.' || letter == ',' || letter == '!' || letter == '?')
+            {
+                letterTimer += punctuationPause;
+            }
+
+            if (visibleLetters >= totalLetters)
+            {
+                IsTyping = false;
+            }
+        }
     }
 
-    bool TryBlip()
+    void PlayTypingSound(char letter)
     {
-        if (audioSource == null || typingSounds == null || typingSounds.Count() == 0) return false;
 
-        audioSource.pitch = UnityEngine.Random.Range(
-            typingSfxPitchRange.x,
-            typingSfxPitchRange.y
-        );
+        if (audioSource == null || typingSounds == null || typingSounds.Length == 0)
+        {
+            return;
+        }
+        if (char.IsWhiteSpace(letter) || visibleLetters % typingSfxInterval != 0)
+        {
+            return;
+        }
 
-        audioSource.PlayOneShot(
-            typingSounds.ElementAt(UnityEngine.Random.Range(0, typingSounds.Count()))
-        );
-
-        return true;
+        AudioClip clip = typingSounds[Random.Range(0, typingSounds.Length)];
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
+        audioSource.PlayOneShot(clip, typingSfxVolume);
     }
-
-    static bool IsPausePunctuation(char c) =>
-        c == '.' || c == ',' || c == '!' || c == '?' || c == ':' || c == ';';
 }

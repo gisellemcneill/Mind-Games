@@ -2578,7 +2578,6 @@ MonoBehaviour:
   item:
     itemName: Gun
     itemIcon: {fileID: 21300000, guid: 0ec73dd4a9e5e4b0faea324f650906e1, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &150628645
 BoxCollider2D:
@@ -3797,7 +3796,6 @@ MonoBehaviour:
   item:
     itemName: NailClipper
     itemIcon: {fileID: 21300000, guid: e5981f3c7f81f4e22ab92f7d7d840c82, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!1 &313250297
 GameObject:
@@ -6335,7 +6333,6 @@ MonoBehaviour:
   item:
     itemName: BoltCutters
     itemIcon: {fileID: 21300000, guid: 501f701c90a8e47fbbe8e794ae499b2d, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &436560836
 BoxCollider2D:
@@ -8221,10 +8218,10 @@ RectTransform:
   - {fileID: 1226938890}
   m_Father: {fileID: 1800131455}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 959.78, y: -639.4384}
-  m_SizeDelta: {x: 320.136, y: 64.877}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -11, y: -187.43842}
+  m_SizeDelta: {x: 320.136, y: 64.877014}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &525998892
 MonoBehaviour:
@@ -8584,7 +8581,6 @@ MonoBehaviour:
   item:
     itemName: Apple
     itemIcon: {fileID: 21300000, guid: cf0ca73dc72684931993a305c4fe57cb, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &541724706
 BoxCollider2D:
@@ -10362,7 +10358,6 @@ MonoBehaviour:
   item:
     itemName: Screwdriver
     itemIcon: {fileID: 21300000, guid: f88c889f32e764560a6144d4fdfb96bb, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &619546480
 BoxCollider2D:
@@ -17663,7 +17658,6 @@ MonoBehaviour:
   - {fileID: 1439412464}
   - {fileID: 1748221596}
   - {fileID: 1547873274}
-  gunCollected: 0
 --- !u!1 &1028581330
 GameObject:
   m_ObjectHideFlags: 0
@@ -20656,7 +20650,6 @@ MonoBehaviour:
   item:
     itemName: Key
     itemIcon: {fileID: 21300000, guid: f496755366d04430f810d6c02b526a2c, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &1177584828
 BoxCollider2D:
@@ -27189,7 +27182,6 @@ MonoBehaviour:
   item:
     itemName: Knife
     itemIcon: {fileID: 21300000, guid: 774dccb888e0440a7967bc21da9faa47, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!1 &1597469804
 GameObject:
@@ -29696,7 +29688,6 @@ MonoBehaviour:
   item:
     itemName: Dress
     itemIcon: {fileID: 466502884252689269, guid: 068720d4c31cf44fb997e90bda1f81bf, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!1 &1758564619
 GameObject:
@@ -30023,9 +30014,9 @@ RectTransform:
   - {fileID: 889636873}
   m_Father: {fileID: 102823883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 629, y: -474}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -332, y: 61}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1762961018
@@ -30084,7 +30075,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 2026280292}
         m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
         m_MethodName: PlayUIClick
         m_Mode: 1
@@ -30376,7 +30367,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &1800131452
 AudioSource:
   m_ObjectHideFlags: 0
@@ -30773,7 +30764,6 @@ MonoBehaviour:
   item:
     itemName: Marker
     itemIcon: {fileID: 21300000, guid: 25c9044cc5d344ad0aaf2c62e45f1d6d, type: 3}
-  saveManager: {fileID: 1025631691}
   gunItem: Gun
 --- !u!61 &1832074726
 BoxCollider2D:

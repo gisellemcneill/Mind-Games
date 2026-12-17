@@ -22,6 +22,8 @@ public class MainMenuManager : MonoBehaviour
     }
 
     public void NewGame() {
+        
+        SaveManager.gunCollected = false; 
         // Delete the previous save
         if (File.Exists(saveFilePath)) {
             File.Delete(saveFilePath);

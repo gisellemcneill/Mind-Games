@@ -140,6 +140,9 @@ public class SaveManager : MonoBehaviour
 
     public void ResetGame()
     {
+        
+        gunCollected = false;
+        
         if(!File.Exists(saveFilePath))
         {
             Debug.LogWarning("Save file not found at " + saveFilePath);

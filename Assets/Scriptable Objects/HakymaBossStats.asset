@@ -23,7 +23,7 @@ MonoBehaviour:
   counterAttackBonusDamage: 15
   counterBuffer: 10
   comboLengthPerPhase: 050000000600000007000000
-  mashCountPerPhase: 140000001b00000023000000
+  mashCountPerPhase: 12000000190000001e000000
   memoryLengthPerPhase: 040000000400000005000000
   attacks:
   - attackName: Knife Jab
@@ -34,7 +34,7 @@ MonoBehaviour:
     perfectWindow: 0.25
   - attackName: Combo Knife Attack
     telegraphTime: 1
-    inputWindow: 1
+    inputWindow: 1.25
     coolDown: 0.5
     damage: 15
     perfectWindow: 1

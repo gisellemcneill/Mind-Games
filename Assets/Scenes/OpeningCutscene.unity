@@ -145,7 +145,7 @@ AudioSource:
   m_GameObject: {fileID: 17326371}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 341046535529839072, guid: 9d7396e38559c4a5a8114465fc10973c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ab03f2f4551f347e0afcc3aea592db4d, type: 3}
   m_PlayOnAwake: 1
@@ -579,7 +579,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 28aca4d9424e64179983e53433b8bdc7, type: 3}
   - {fileID: 8300000, guid: 4d0f071bacb2f495b99c2aaf5c1aee28, type: 3}
   typingSfxVolume: 0.5
-  typingSfxPitchRange: {x: 0.9, y: 1.1}
   typingSfxInterval: 3
 --- !u!114 &361422113
 MonoBehaviour:
@@ -1149,7 +1148,7 @@ AudioSource:
   m_GameObject: {fileID: 1155519952}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -5899895073073208282, guid: 9d7396e38559c4a5a8114465fc10973c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

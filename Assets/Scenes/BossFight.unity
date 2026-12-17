@@ -8553,6 +8553,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1343960257735945905, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -5899895073073208282, guid: 9d7396e38559c4a5a8114465fc10973c, type: 2}
     - target: {fileID: 2719621134136065850, guid: 2fec6433a4add42839721ba8c782b21c, type: 3}
       propertyPath: m_Name
       value: AudioManager
@@ -8883,7 +8887,7 @@ AudioSource:
   m_GameObject: {fileID: 1734466788}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -5899895073073208282, guid: 9d7396e38559c4a5a8114465fc10973c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 850f70bbcdda64dfa847bb7dd0a24c63, type: 3}
   m_PlayOnAwake: 0
@@ -11109,7 +11113,7 @@ AudioSource:
   m_GameObject: {fileID: 2050171448}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 341046535529839072, guid: 9d7396e38559c4a5a8114465fc10973c, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2156babdbf41e4204a3f5980b59ade29, type: 3}
   m_PlayOnAwake: 1
